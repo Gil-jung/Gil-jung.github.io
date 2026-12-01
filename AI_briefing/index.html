@@ -49,10 +49,11 @@
 <body>
 <header class="top"><div class="wrap top-inner"><a class="brand" id="home" href="./"><b aria-hidden="true">A.</b><span class="eyebrow">GEEKNEWS AI DAILY</span></a><div class="top-right"><span class="edition-label" id="mode"></span><a class="archive-link" href="#archive">지난 발행호 ↓</a></div></div></header>
 <main class="wrap">
+<p id="variant" hidden><a class="archive-link" id="variant-link"></a></p>
 <section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow">AI BRIEFING / KST</div><h1 id="hero-title"><span>AI</span> 읽는 아침</h1><p>세 가지 뉴스로, AI의 작동 원리와 변화를 이해하세요.</p></div><div class="issue"><svg aria-hidden="true" viewBox="0 0 144 144" fill="none" stroke="currentColor"><circle cx="72" cy="72" r="64"/><circle cx="72" cy="72" r="54"/><circle cx="72" cy="72" r="42"/><circle cx="72" cy="72" r="29"/><circle cx="72" cy="72" r="16"/><path d="M72 1v142M1 72h142M22 22l100 100M22 122L122 22"/></svg><span class="eyebrow">발행호</span><time id="issue"></time><small id="cutoff"></small></div></section>
 <noscript><p class="empty">원문과 요약을 선택하려면 JavaScript가 필요합니다.</p></noscript>
 <div id="edition-body">
-<section aria-label="뉴스 선택"><div class="section-head"><h2>이 발행호의 세 가지 뉴스</h2><p>카드를 눌러 읽을 뉴스를 고르세요</p></div><div class="cards" id="cards"></div></section>
+<section aria-label="뉴스 선택"><div class="section-head"><h2 id="card-heading">이 발행호의 세 가지 뉴스</h2><p>카드를 눌러 읽을 뉴스를 고르세요</p></div><div class="cards" id="cards"></div></section>
 <section class="study" id="study" aria-label="기사 학습 화면">
   <article class="reader" id="reader">
     <div class="kicker"><span id="section-number" class="eyebrow"></span><span class="chip" id="section-kind"></span></div>
@@ -77,11 +78,11 @@
 <section class="archive" id="archive" aria-labelledby="archive-title"><h2 id="archive-title">지난 발행호</h2><p>최근 30일(KST) 동안 발행된 호를 날짜별로 열어볼 수 있습니다.</p><ul id="archive-list"></ul><p class="archive-demo" id="archive-note" hidden>현재 실제 뉴스가 담긴 호는 샘플 1개입니다. 보관 화면 예시는 뉴스 발행본이 아닙니다.</p></section>
 </main>
 <footer class="footer"><div class="wrap">GeekNews RSS에서 선별한 한국어 학습 콘텐츠 · <a href="https://news.hada.io/rss/news" target="_blank" rel="noopener noreferrer">RSS 원본 ↗</a> · 시각 자료는 설명용으로 재구성했습니다.</div></footer>
-<script id="edition-data" type="application/json">{"edition": null, "archive": [], "root": "./", "dated": false}</script>
+<script id="edition-data" type="application/json">{"edition": {"date": "2026-12-01", "cutoff": "2026-12-01T18:06:25+09:00", "sample": true, "stories": [{"id": "harness", "kind": "시스템", "color": "mint", "title": "같은 AI인데, 왜 일하는 방식이 다를까?", "headline": "에이전트 하네스 비쥬얼 가이드", "published": "2026-12-01T09:38:33+09:00", "topic": "https://news.hada.io/topic?id=38162", "source": {"name": "Maarten Grootendorst · 기술 해설", "title": "A Visual Guide to Agent Harnesses", "date": "2026-11-30", "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses"}, "summaries": {"detail": {"lead": "모델은 다음 행동을 제안하고, 하네스는 도구를 실행하며 결과와 작업 상태를 관리합니다. 모델을 바꾸지 않아도 하네스가 달라지면 에이전트의 행동이 달라질 수 있습니다.", "points": [["무엇이 어디서 일어나나", "모델이 도구 호출을 요청하면 하네스가 허용된 도구를 실행합니다. 도구 결과를 모델의 다음 입력에 넣으면 모델은 추가 작업이 필요한지 판단하거나 최종 답변을 작성합니다."], ["하네스마다 달라지는 것", "원문은 TinyAgent의 기본 반복 구조에서 출발해 Pi의 대화 요약·세션 저장, OpenCode의 공용 서버, Hermes와 OpenClaw의 비서 기능을 비교합니다."], ["왜 중요한가", "같은 모델을 사용해도 연결된 도구, 모델에게 남겨주는 대화 기록, 다시 불러올 수 있는 세션이 다르면 수행할 수 있는 작업이 달라집니다."], ["비교의 한계", "원문은 특정 버전들의 구조를 비교한 기술 해설입니다. 어느 하네스가 더 정확하거나 안전하다는 순위를 매긴 실험은 아닙니다."]], "visual": {"kind": "flow", "title": "도구 호출 한 바퀴", "nodes": [["모델이 행동 선택", "답변하거나 필요한 도구 호출을 요청"], ["하네스가 도구 실행", "권한과 입력을 확인하고 도구를 호출"], ["결과가 모델로 돌아옴", "결과를 보고 답변하거나 다음 호출을 결정"]], "note": "도구가 더 필요하면 이 흐름이 반복됩니다."}}, "key": {"lead": "같은 모델이어도 도구·기억·권한을 관리하는 하네스가 다르면 할 수 있는 일이 달라집니다.", "points": [["기억할 것", "에이전트를 비교할 때는 모델 이름뿐 아니라 실행 환경도 보세요."]], "visual": {"kind": "compare", "title": "모델과 하네스의 역할", "nodes": [["AI 모델", "무엇을 할지 결정"], ["하네스", "도구를 실행하고 결과·기록을 관리"]]}}}}, {"id": "control", "kind": "거버넌스", "color": "peach", "title": "AI가 더 강해지면, 누가 다음 단계를 결정할까?", "headline": "미래에 대한 통제권은 인간에게 남아 있어야 한다", "published": "2026-12-01T09:34:32+09:00", "topic": "https://news.hada.io/topic?id=38161", "source": {"name": "Sam Altman, Greg Brockman, OpenAI · 입장문", "title": "People must remain in control of the future", "date": "2026-11-30", "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"}, "summaries": {"detail": {"lead": "OpenAI는 초지능이 인간의 이해와 통제 범위를 벗어나지 않도록 능력 한계를 두고, 다음 능력 단계로 넘어가기 전에 안전장치를 입증하자고 제안합니다.", "points": [["첫째: 조정 가능한 능력 한계", "인간 대비 AI가 얼마나 유능해질 수 있는지 한계를 두되, 안전 기술에 대한 신뢰와 인간의 역량이 성장하면 한계도 바꿀 수 있다고 봅니다."], ["둘째: 다음 단계 전에 증명", "안전 점검에 시간을 쓰는 회사만 경쟁에서 불리해지지 않도록 공통 기준을 마련하고, 능력 임계값을 넘기 전에 충분한 안전장치가 있음을 입증하자는 제안입니다."], ["무엇을 측정할까", "다음 토큰을 얼마나 잘 예측하는지 보여주는 퍼플렉서티를 다른 평가와 함께 사용하자고 봅니다. 첫 임계값에서는 모델의 행동을 충분히 관찰할 수 있는지를 중시합니다. 퍼플렉서티 하나가 안전성을 입증한다는 뜻은 아닙니다."], ["확정된 것은 무엇인가", "기업 입장문입니다. 평가 기준과 독립 검증 주체, 집행 방식이 합의됐거나 제도가 이미 시행됐다는 의미는 아닙니다."]], "visual": {"kind": "map", "title": "OpenAI 제안의 두 축", "center": "인간이 통제권을 유지", "nodes": [["능력에 한계를 둔다", "인간 대비 능력 상한을 조건에 따라 조정"], ["다음 단계에 조건을 건다", "임계값을 넘기 전에 안전장치를 입증"]], "note": "OpenAI 입장문을 개념도로 정리했습니다. 채택된 규정이 아닙니다."}}, "key": {"lead": "OpenAI는 AI가 더 강해지기 전에 안전장치가 작동한다는 근거부터 마련하자고 제안했습니다.", "points": [["기억할 것", "업계 공통 기준에 대한 제안이지, 이미 시행되는 법이나 합의가 아닙니다."]], "visual": {"kind": "flow", "title": "다음 능력 단계의 통과 조건", "nodes": [["안전장치 입증", "정해진 기준을 충족하는지 확인"], ["다음 단계로 진행", "기준을 충족한 뒤 임계값을 넘음"]]}}}}, {"id": "evidence", "kind": "연구·검증", "color": "lilac", "title": "AI가 논문을 써준다면, 무엇으로 실력을 판단할까?", "headline": "논문 작성은 더 이상 능력의 신호가 아니다", "published": "2026-12-01T15:32:50+09:00", "topic": "https://news.hada.io/topic?id=38183", "source": {"name": "Daniel Lemire · 칼럼", "title": "Writing a paper is no longer a signal", "date": "2026-11-30", "url": "https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/"}, "summaries": {"detail": {"lead": "Daniel Lemire는 AI로 표와 그래프를 갖춘 원고를 빠르게 만들 수 있게 되면서, 논문을 작성했다는 사실만으로 연구자의 역량을 판단하기 어려워졌다고 주장합니다.", "points": [["저자가 관찰한 변화", "편집자인 저자는 한 학술지의 투고 증가를 보여주고, 자신의 연구 과정에서도 AI 에이전트로 표·그래프·논의까지 갖춘 원고를 만들 수 있었다고 설명합니다."], ["원고와 연구의 구분", "저자는 논문 형태의 문서를 만드는 일과 실제 문제를 해결하는 일을 구분하자고 말합니다. 문서를 만드는 비용이 줄어도 좋은 질문을 고르고 답을 입증하는 일까지 쉬워진 것은 아닙니다."], ["실무에 적용한다면", "주장별로 데이터 출처와 비교 기준을 확인하고, 같은 절차로 결과가 재현되는지와 다른 표본에도 적용되는지를 따로 점검할 수 있습니다."], ["증거의 한계", "한 편집자의 사례와 의견입니다. 투고 증가 원인이 AI였는지, 학계 전반에서 같은 변화가 일어났는지는 이 글만으로 알 수 없습니다."]], "visual": {"kind": "flow", "title": "주장을 검증하는 세 단계", "nodes": [["근거 추적", "데이터는 어디서 왔고 무엇과 비교했나?"], ["결과 재현", "같은 데이터와 분석으로 같은 결과가 나오나?"], ["적용 범위 확인", "다른 표본이나 조건에도 결론이 유지되나?"]], "note": "원문 주장을 실무에 적용한 예시입니다. 저자가 제시한 절차는 아닙니다."}}, "key": {"lead": "AI가 그럴듯한 논문을 써도, 그 안의 주장이 맞는지는 데이터와 실험으로 따로 확인해야 합니다.", "points": [["기억할 것", "원고의 완성도와 연구의 타당성은 같은 평가가 아닙니다."]], "visual": {"kind": "compare", "title": "문서의 완성도 ≠ 연구의 타당성", "nodes": [["잘 쓰인 문서", "표·그래프와 매끄러운 설명"], ["검증된 주장", "추적할 수 있는 데이터와 재현 가능한 결과"]]}}}}]}, "archive": [], "root": "./", "dated": false, "nav": ["./preview/", "프리뷰 고정 주소 ↗"]}</script>
 <script>
 'use strict';
 const model=JSON.parse(document.getElementById('edition-data').textContent);
-const {edition,archive,root,dated}=model;
+const {edition,archive,root,dated,nav}=model;
 const id=(value)=>document.getElementById(value);
 const write=(target,value)=>{id(target).textContent=value;};
 const el=(tag,txt,cls)=>{const node=document.createElement(tag);if(txt!==undefined)node.textContent=txt;if(cls)node.className=cls;return node;};
@@ -92,11 +93,13 @@ const time=(iso)=>new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digi
 const posted=(iso)=>new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Seoul'}).format(new Date(iso));
 const pane=id('edition-body'), example=id('archive-example');
 id('home').href=`${root}index.html`;
+if(nav){const [href,label]=nav;id('variant-link').href=href;write('variant-link',label);id('variant').hidden=false;}
 if (edition){
-  document.title=`${edition.date} · AI 읽는 아침`;
-  write('mode',edition.sample?'리뷰 샘플 · 미배포':'데일리 에디션');
+  document.title=edition.sample?'프리뷰 · AI 읽는 아침':`${edition.date} · AI 읽는 아침`;
+  write('mode',edition.sample?'프리뷰 · 정식 발행호 아님':'데일리 에디션');
+  if(edition.sample)write('card-heading','프리뷰에 담긴 세 가지 뉴스');
   write('issue',edition.date); id('issue').dateTime=edition.date;
-  write('cutoff',`${time(edition.cutoff)} KST 기준 · 직전 24시간`);
+  write('cutoff',`${edition.sample?'샘플 수집: ':''}${time(edition.cutoff)} KST 기준 · 직전 24시간`);
   let storyIndex=0,view='key';
   const cardButtons=edition.stories.map((s,i)=>{
     const b=el('button',undefined,`card ${s.color}`);b.type='button';b.setAttribute('aria-controls','study');
