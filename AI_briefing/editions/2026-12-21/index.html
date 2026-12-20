@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<title>AI 읽는 아침 — GeekNews AI 브리핑</title>
+<style>
+:root{--ink:#182337;--muted:#526076;--paper:#faf8f3;--white:#fffefa;--line:#d9dce1;--navy:#17243c;--mint:#d3efe3;--peach:#ffdfcb;--lilac:#e9e1fb;--accent:#194a95;--radius:19px}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Pretendard','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}a{color:var(--accent);text-underline-offset:.22em}button,select{font:inherit;color:inherit}button{cursor:pointer}button,a,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #407be2;outline-offset:3px}button[aria-pressed=true]{font-weight:800}.wrap{width:min(1130px,100% - clamp(32px,7vw,105px));margin:auto}.eyebrow{font:700 .74rem/1.35 ui-monospace,monospace;letter-spacing:.135em;text-transform:uppercase}.top{border-bottom:1px solid var(--line)}.top-inner{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.brand b{color:#fffefa;background:var(--ink);border-radius:8px;width:31px;height:31px;display:grid;place-items:center;font:800 1.3rem Georgia,serif}.brand .eyebrow{letter-spacing:.07em}.top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.edition-label{font-size:.77rem;font-weight:800;color:var(--muted)}.archive-link{font-size:.83rem;font-weight:800;color:var(--ink);text-decoration:none;border:1px solid #aeb7c3;border-radius:999px;padding:6px 12px;white-space:nowrap;background:var(--white)}.archive-link:hover{background:var(--mint)}
+.hero{padding:clamp(28px,5vw,62px) 0 clamp(25px,4vw,42px);display:grid;grid-template-columns:1fr minmax(175px,29%);gap:18px;align-items:end;border-bottom:1px solid var(--line)}.hero h1{font-size:clamp(2.7rem,7vw,6.3rem);font-weight:850;letter-spacing:-.094em;line-height:1.12;margin:8px 0 12px}.hero h1 span{font:italic .94em/1 Georgia,serif;letter-spacing:-.08em;padding-right:.14em}.hero p{margin:0;color:var(--muted);font-size:clamp(.92rem,1.8vw,1.1rem)}.hero .eyebrow{color:#346653}.issue{position:relative;overflow:hidden;align-self:stretch;display:flex;flex-direction:column;justify-content:end;min-height:126px;border:1px solid #c8d5cb;background:#e7efe6;padding:16px 19px;border-radius:15px}.issue>*:not(svg){position:relative}.issue svg{position:absolute;right:0;top:-25px;width:155px;height:155px;color:#709d89;opacity:.46;pointer-events:none}.issue time{font:750 clamp(1.3rem,3vw,2rem)/1.2 Georgia,serif;letter-spacing:-.035em;margin:5px 0}.issue small{color:#344b46;font-size:.76rem}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin:24px 0 10px}.section-head h2,.archive h2{font-size:1.18rem;letter-spacing:-.03em;margin:0}.section-head p{margin:0;color:var(--muted);font-size:.79rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);background:var(--white);border-radius:15px;text-align:left;padding:14px 15px 12px;min-height:119px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px}.card:hover{border-color:#7e90a7}.card[aria-pressed=true]{border-color:#324f6d;box-shadow:0 0 0 1px #324f6d;background:#fff}.card-head{display:flex;align-items:center;gap:7px}.chip{background:var(--tone,var(--mint));color:var(--ink);padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:800;white-space:nowrap}.card .index{margin-left:auto;font:700 .77rem ui-monospace,monospace;color:var(--muted)}.card strong{display:block;font-size:clamp(.94rem,1.75vw,1.15rem);line-height:1.45;letter-spacing:-.025em}.card small{font-size:.73rem;color:var(--muted);font-weight:650}.mint{--tone:var(--mint)}.peach{--tone:var(--peach)}.lilac{--tone:var(--lilac)}
+.study{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:21px 0 30px;align-items:start}
+.study.with-figure{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+.reader{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,28px)}
+.reader h2{font-size:clamp(1.44rem,3.2vw,2.15rem);letter-spacing:-.055em;line-height:1.37;margin:8px 0 16px}
+.kicker{display:flex;gap:7px;align-items:center}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#edf0f3;border:1px solid #e0e4ea;border-radius:12px}
+.modes button{border:1px solid transparent;background:transparent;border-radius:8px;padding:7px 4px;font-weight:750;font-size:clamp(.82rem,1.6vw,.96rem);line-height:1.3;min-height:47px;word-break:keep-all}
+.modes button:hover{background:#e1e8f2}.modes button[aria-pressed=true]{background:#fff;border-color:#aabdd5;color:#15396e;box-shadow:0 2px 4px #17314910}
+.lead{font-size:clamp(1.05rem,2vw,1.24rem);font-weight:780;letter-spacing:-.02em;margin:17px 0 14px;line-height:1.58}
+.points{display:grid;gap:11px;margin-bottom:16px}.point{border-left:3px solid #a6b9c5;padding:2px 0 2px 11px;font-size:.91rem}.point h3{margin:0 0 2px;font-size:.91rem}.point p{margin:0;color:#455369}
+.sources{border-top:1px solid var(--line);padding-top:10px;font-size:.79rem;color:var(--muted)}.sources p{margin:0 0 5px}.sources a{display:inline-block;margin-right:12px;font-weight:700}
+.source-sheet{background:#f3f4f7;border:1px solid #dbe2eb;border-radius:13px;margin:16px 0;padding:clamp(15px,3vw,24px)}
+.source-sheet h3{font-size:clamp(1.2rem,3vw,1.62rem);line-height:1.3;margin:7px 0;letter-spacing:-.03em}.source-sheet p{margin:3px 0;color:var(--muted);font-size:.9rem}
+.source-cta{display:inline-block;margin-top:13px;padding:7px 12px;background:#243c63;color:#fff;border-radius:8px;text-decoration:none;font-size:.88rem;font-weight:750}.source-cta:hover{background:#17345f}
+.visual{margin:0;background:var(--navy);border-radius:var(--radius);color:#f3f6fc;padding:clamp(16px,3vw,26px)}
+.visual .eyebrow{color:var(--tone)}.visual h3{margin:4px 0 0;font-size:clamp(1.1rem,2.7vw,1.4rem);line-height:1.37;letter-spacing:-.032em}
+.diagram{margin:14px 0 0;padding:0;display:grid;list-style:none;gap:8px}
+.diagram-node{min-width:0;padding:10px 12px;border:1px solid #546988;background:#253752;border-radius:10px;position:relative}
+.diagram-node strong{display:block;margin-bottom:2px;color:var(--tone);font-size:.93rem;line-height:1.4}.diagram-node p{margin:0;color:#ecf1fb;font-size:.85rem;line-height:1.48}
+.visual.flow .diagram{gap:17px}.visual.flow .diagram-node{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;align-items:start}
+.node-num{display:grid;place-items:center;width:25px;height:25px;background:var(--tone);color:#17243c;border-radius:50%;font:800 .73rem ui-monospace,monospace}
+.diagram-arrow{position:absolute;left:20px;bottom:-19px;color:var(--tone);font-size:.9rem;line-height:19px}
+.visual.compare .diagram,.visual.map .diagram{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.visual.compare .diagram-node{border-top:3px solid var(--tone)}
+.map-center{margin:14px auto 0;padding:6px 12px;background:var(--tone);color:var(--navy);border-radius:999px;text-align:center;font-weight:800;max-width:max-content}
+.visual.map .diagram{position:relative;margin-top:0;padding-top:17px}.visual.map .diagram:before{content:'';position:absolute;left:25%;right:25%;top:8px;bottom:0;border-top:1px solid #91a4bd}
+.visual.map .diagram:after{content:'';position:absolute;top:0;left:50%;height:9px;border-left:1px solid #91a4bd}
+.visual.map .diagram-node:before{content:'';position:absolute;top:-10px;left:50%;height:9px;border-left:1px solid #91a4bd}
+.visual.map .diagram-many{grid-template-columns:minmax(0,1fr);padding-left:18px}
+.visual.map .diagram-many:before{inset:7px auto 24px 5px;border-top:0;border-left:1px solid #91a4bd}.visual.map .diagram-many:after{display:none}
+.visual.map .diagram-many .diagram-node:before{top:50%;left:-13px;width:12px;height:0;border:0;border-top:1px solid #91a4bd}
+.figure-note{margin:11px 0 0;font-size:.78rem;color:#c4d1e5}
+.archive{border-top:1px solid var(--line);padding:19px 0 27px}.archive p{font-size:.85rem;color:var(--muted);margin:5px 0 10px}.archive ul{display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0;list-style:none}.archive a,.archive button{display:block;padding:6px 12px;color:var(--ink);text-decoration:none;border-radius:7px;border:1px solid #abb8c8;background:var(--white);font-size:.86rem}.archive a[aria-current=page]{background:#dce9fa;border-color:#95add0;font-weight:800}.archive a:hover,.archive button:hover{background:#d3efe3}.archive-demo{margin-top:12px!important;background:#ede7f8;padding:10px 13px;border-radius:8px;color:#40375a!important}.footer{border-top:1px solid var(--line);padding:13px 0 22px;color:var(--muted);font-size:.76rem}.footer a{color:inherit}.empty{margin:18px 0;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--white)}[hidden]{display:none!important}
+@media(max-width:740px){.study.with-figure{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr 145px}.hero h1{font-size:clamp(2.55rem,8vw,4.9rem)}.issue{padding:11px;min-height:108px}.card{padding:10px;min-height:106px}.edition-label{display:none}}
+@media(max-width:475px){.hero{grid-template-columns:1fr;gap:11px}.issue{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:1px 8px}.issue time{margin:0}.issue svg{display:none}.section-head{margin-top:18px}.section-head p{display:none}.cards{grid-template-columns:1fr;gap:6px}.card{padding:8px 10px;display:grid;grid-template-columns:minmax(75px,auto) 1fr;align-content:center;align-items:center;min-height:42px;gap:8px}.card .index,.card small{display:none}.card strong{font-size:.87rem}.study{margin-top:13px;gap:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner"><a class="brand" id="home" href="./"><b aria-hidden="true">A.</b><span class="eyebrow">GEEKNEWS AI DAILY</span></a><div class="top-right"><span class="edition-label" id="mode"></span><a class="archive-link" href="#archive">지난 발행호 ↓</a></div></div></header>
+<main class="wrap">
+<p id="variant" hidden><a class="archive-link" id="variant-link"></a></p>
+<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow">AI BRIEFING / KST</div><h1 id="hero-title"><span>AI</span> 읽는 아침</h1><p>세 가지 뉴스로, AI의 작동 원리와 변화를 이해하세요.</p></div><div class="issue"><svg aria-hidden="true" viewBox="0 0 144 144" fill="none" stroke="currentColor"><circle cx="72" cy="72" r="64"/><circle cx="72" cy="72" r="54"/><circle cx="72" cy="72" r="42"/><circle cx="72" cy="72" r="29"/><circle cx="72" cy="72" r="16"/><path d="M72 1v142M1 72h142M22 22l100 100M22 122L122 22"/></svg><span class="eyebrow">발행호</span><time id="issue"></time><small id="cutoff"></small></div></section>
+<noscript><p class="empty">원문과 요약을 선택하려면 JavaScript가 필요합니다.</p></noscript>
+<div id="edition-body">
+<section aria-label="뉴스 선택"><div class="section-head"><h2 id="card-heading">이 발행호의 세 가지 뉴스</h2><p>카드를 눌러 읽을 뉴스를 고르세요</p></div><div class="cards" id="cards"></div></section>
+<section class="study" id="study" aria-label="기사 학습 화면">
+  <article class="reader" id="reader">
+    <div class="kicker"><span id="section-number" class="eyebrow"></span><span class="chip" id="section-kind"></span></div>
+    <h2 id="story-title"></h2>
+    <div class="modes" role="group" aria-label="기사 보기 형식">
+      <button type="button" data-view="original" aria-controls="reading">원문 버전</button>
+      <button type="button" data-view="detail" aria-controls="reading">디테일 요약 버전</button>
+      <button type="button" data-view="key" aria-controls="reading">핵심 메시지 요약 버전</button>
+    </div>
+    <div id="reading" aria-live="polite">
+      <div id="summary-panel"><p class="lead" id="lead"></p><div class="points" id="points"></div></div>
+      <div class="source-sheet" id="original-panel" hidden><span class="eyebrow">GeekNews 게시글</span><h3 id="source-title"></h3><p id="source-meta"></p><p>GeekNews에서 게시글과 댓글을 읽을 수 있습니다.</p><a id="source-cta" class="source-cta" target="_blank" rel="noopener noreferrer">GeekNews 게시글 읽기 ↗</a></div>
+    </div>
+    <div class="sources" id="summary-sources"><p id="headline"></p><a id="topic" target="_blank" rel="noopener noreferrer">GeekNews 게시글 ↗</a><a id="original" target="_blank" rel="noopener noreferrer">발행처 원문 ↗</a></div>
+  </article>
+  <figure class="visual" id="visual" aria-labelledby="figure-title" hidden>
+    <figcaption><span class="eyebrow" id="figure-kind"></span><h3 id="figure-title"></h3></figcaption>
+    <p class="map-center" id="map-center" hidden></p><div id="diagram"></div><p class="figure-note" id="figure-note" hidden></p>
+  </figure>
+</section></div>
+<article id="archive-example" class="empty" hidden><h2>이전 발행호 화면 예시</h2><p>현재 리뷰 샘플에는 실제 이전 발행호가 없습니다. 운영을 시작하면 이 자리에 선택한 날짜의 뉴스와 시각 자료가 표시됩니다.</p><button type="button" id="close-example" class="archive-link">샘플 뉴스로 돌아가기</button></article>
+<section class="archive" id="archive" aria-labelledby="archive-title"><h2 id="archive-title">지난 발행호</h2><p>최근 30일(KST) 동안 발행된 호를 날짜별로 열어볼 수 있습니다.</p><ul id="archive-list"></ul><p class="archive-demo" id="archive-note" hidden>현재 실제 뉴스가 담긴 호는 샘플 1개입니다. 보관 화면 예시는 뉴스 발행본이 아닙니다.</p></section>
+</main>
+<footer class="footer"><div class="wrap">GeekNews RSS에서 선별한 한국어 학습 콘텐츠 · <a href="https://news.hada.io/rss/news" target="_blank" rel="noopener noreferrer">RSS 원본 ↗</a> · 시각 자료는 설명용으로 재구성했습니다.</div></footer>
+<script id="edition-data" type="application/json">{"edition": {"date": "2026-12-21", "cutoff": "2026-12-21T06:00:00+09:00", "sample": false, "stories": [{"id": "agent-task-budget", "kind": "AI 운영", "title": "에이전트가 예산을 다 썼다면, 먼저 재시도를 보세요", "color": "mint", "topic": "https://news.hada.io/topic?id=39358", "source": {"name": "Ted Factory · 웹북 『AI를 이용한 1인 스타트업 리서치』", "title": "1인 스타트업 실행 (4): 운영 — 비용, 보안, 격리, 평가", "url": "https://tedfactory.com/books/ai-for-startup/startup-operations/"}, "summaries": {"detail": {"lead": "외부 서비스가 엉뚱한 응답을 보낼 때 에이전트는 같은 호출을 되풀이할 수 있습니다. Ted Factory의 1인 스타트업 웹북은 이런 이상을 일찍 발견하는 방법으로 작업 한 건마다 서버가 집행하는 예산 상한을 제안합니다.", "points": [["개발비와 운영비를 나눕니다", "개발자가 쓰는 정액제 코딩 도구는 주어진 사용량을 어떻게 나눠 쓸지가 문제입니다. 반면 고객 요청을 처리하는 종량제 API는 작업이 길어질수록 비용이 늘어납니다. 한 건을 언제 멈출지 정해야 하는 이유입니다."], ["상한의 기준은 실제 사용 기록입니다", "저자는 기능별로 입력·출력·캐시 토큰과 비용을 기록합니다. 단순 조회와 여러 단계를 거치는 분석을 구분한 뒤, 각각의 작업에 금액이나 모델·도구 호출 횟수로 한도를 둡니다."], ["멈추는 주체는 서버입니다", "프롬프트에 예산을 적어도 모델이 다음 호출을 요청할 수 있습니다. 서버가 한도에 이른 작업을 중단하고 운영자에게 알리면, 운영자는 예산을 늘리기 전에 도구 오류와 반복 호출부터 확인할 수 있습니다."], ["상한만으로는 원인을 모릅니다", "평소보다 복잡한 요청도 한도에 닿을 수 있습니다. 저자의 운영 경험에서 나온 방법이므로 다른 서비스에서 같은 한도를 쓸 근거는 없습니다. 서버의 차단 로직이 실패할 경우에 대비해 제공사 쪽 지출 알림도 함께 두라고 권합니다."]]}, "key": {"lead": "작업별 한도에 자주 걸리는 기능이 있다면, 예산을 올리기 전에 같은 실패에 몇 번이나 비용을 냈는지 확인하세요.", "points": [["오늘 볼 기록", "비용이 컸던 작업 한 건의 호출 순서와 응답을 맞춰 보세요. 새 정보를 얻은 호출과 같은 오류만 돌려받은 호출을 구분하면 어디서 멈춰야 할지 보입니다."]]}}, "published": "2026-12-20T23:57:47+09:00", "headline": "AI를 이용한 1인 스타트업 리서치 – AI로 혼자 제품을 만들고 운영하는 방법을 정리한 웹 책"}, {"id": "git-ai-lens", "kind": "개발 도구", "title": "AI가 쓴 코드는 2주 뒤 얼마나 남을까?", "color": "peach", "topic": "https://news.hada.io/topic?id=39359", "source": {"name": "Liuese0 · GitHub 공식 저장소", "title": "git-ai-lens", "url": "https://github.com/Liuese0/git-ai-lens"}, "summaries": {"detail": {"lead": "코딩 에이전트가 하루에 몇 줄을 추가했는지로는 다음 날 얼마나 다시 고쳤는지 알 수 없습니다. GeekNews에 소개된 git-ai-lens는 로컬 Git 이력에서 AI와 사람이 추가한 코드의 14일 생존율을 추정하고, 수정이 몰린 파일을 찾습니다.", "points": [["AI 참여를 어떻게 구분하나", "기본 설정에서는 공동 작성자 표시처럼 Git 기록에 에이전트의 참여가 명시된 커밋만 AI 작업으로 셉니다. 표시 없이 AI의 도움을 받은 작업은 놓칠 수 있고, 표시가 있어도 한 커밋 안에서 각 줄을 누가 썼는지까지 알 수는 없습니다."], ["남은 줄 수를 추정하는 방식", "도구는 파일마다 언제 몇 줄이 추가되고 삭제됐는지 시간순으로 정리합니다. 기본 관찰 기간인 14일 안에 삭제가 생기면 가장 최근에 추가한 줄 묶음부터 그만큼 차감합니다. 개별 줄의 내용을 대조하지는 않습니다."], ["실제와 어긋날 수 있는 경우", "새 기능을 추가한 뒤 같은 파일에서 오래된 코드만 지워도 계산상으로는 새 코드가 줄어든 것처럼 보일 수 있습니다. 반대로 오류가 있는 코드도 손대지 않으면 그대로 남습니다. 생존율을 품질 점수로 해석하기 어려운 이유입니다."], ["리뷰할 파일을 고르는 단서", "별도로 48시간 안에 에이전트가 같은 파일을 거듭 수정한 흔적을 표시합니다. 해당 변경 내역을 읽고 요구사항이 바뀌었는지, 같은 버그를 반복해서 고쳤는지 구별하는 데 쓸 수 있습니다."]], "visual": {"kind": "compare", "title": "Git 이력에 던지는 두 가지 질문", "nodes": [["14일 · 얼마나 남았나", "파일별 추가·삭제량으로 AI와 사람의 코드 생존율을 추정"], ["48시간 · 어디를 자꾸 고쳤나", "AI의 반복 수정이 몰린 파일을 찾아 리뷰 후보로 표시"]], "note": "기간은 도구의 기본 분석 기준입니다. 특정 저장소에서 측정한 결과가 아닙니다."}}, "key": {"lead": "git-ai-lens가 알려 주는 건 재작업을 의심해 볼 위치입니다. AI가 쓴 특정 줄이 사라졌다는 증거는 아닙니다.", "points": [["리뷰할 때", "반복 수정이 몰린 파일 하나를 열어 보세요. 같은 오류를 여러 번 고쳤다면 그 오류를 재현하는 테스트가 있는지 먼저 확인할 수 있습니다."]]}}, "published": "2026-12-21T00:19:34+09:00", "headline": "Show GN: git-ai-lens - AI가 짠 코드, 2주 뒤에 몇 %나 살아남았을까?"}, {"id": "geohot-software-value", "kind": "산업·칼럼", "title": "AI가 개발비를 낮추면 소프트웨어의 가치도 사라질까?", "color": "lilac", "topic": "https://news.hada.io/topic?id=39363", "source": {"name": "geohot · 개인 칼럼", "title": "It’s already too late", "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html", "date": "2026-12-20"}, "summaries": {"detail": {"lead": "geohot은 AI 덕분에 경쟁사도 복잡한 기능을 저렴하게 만들 수 있게 되면, 구현하기 어렵다는 이유만으로 높은 가격을 받기는 힘들어진다고 봅니다. 그는 이 논리를 자신이 관여하는 두 사업에도 적용했습니다.", "points": [["저자가 말하는 진입 장벽", "복잡한 소프트웨어를 다시 만드는 데 많은 사람과 시간이 필요하다면 먼저 만든 회사에 유리합니다. 저자는 AI가 이 비용을 크게 낮춰 물적 자산보다 지식재산에 의존하는 기업의 우위가 사라질 것으로 전망합니다."], ["comma와 tinygrad를 달리 본 이유", "저자는 AI가 실물을 즉석에서 만들어 낼 수 없다는 점에서 제조를 하는 comma의 전망을 상대적으로 밝게 봅니다. 반면 tinygrad의 소프트웨어 부문은 가치가 0이 될 수 있다며 사업을 재검토해야 한다고 썼습니다."], ["비용에서 가치로 넘어가는 대목", "칼럼에는 두 사업의 원가나 고객이 지불할 의사를 비교한 자료가 없습니다. 비슷한 기능을 만드는 비용이 낮아져도 고객이 직접 대체품을 만들고 운영할지는 별개의 문제입니다."], ["‘지식재산권의 종말’의 의미", "저자가 내놓은 것은 지식재산으로 수익을 내는 사업 모델에 대한 전망입니다. 법적 권리가 소멸했다거나 두 사업의 가치가 실제로 그렇게 변했다는 발표는 아닙니다."]]}, "key": {"lead": "geohot은 복잡한 코드를 싸게 재현할 수 있으면 그 코드로 벌 수 있는 돈도 사라진다고 봅니다. 이 전망을 판단하려면 고객이 무엇에 돈을 내는지 따져봐야 합니다.", "points": [["제품에 대입할 질문", "경쟁사가 내일 같은 기능을 만든다면 고객은 바로 옮길까요? 기존 시스템과의 연동이나 장애 대응처럼 옮긴 뒤에도 필요한 일이 무엇인지 적어 보세요."]]}}, "published": "2026-12-21T02:32:38+09:00", "headline": "이미 너무 늦었다: AI와 지식재산권의 종말"}]}, "archive": ["2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-12", "2026-12-11", "2026-12-10", "2026-12-09", "2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-03", "2026-12-02"], "root": "../../", "dated": true, "nav": ["../../preview/", "프리뷰 보기"]}</script>
+<script>
+'use strict';
+const model=JSON.parse(document.getElementById('edition-data').textContent);
+const {edition,archive,root,dated,nav}=model;
+const id=(value)=>document.getElementById(value);
+const write=(target,value)=>{id(target).textContent=value;};
+const el=(tag,txt,cls)=>{const node=document.createElement(tag);if(txt!==undefined)node.textContent=txt;if(cls)node.className=cls;return node;};
+const viewButtons=[...document.querySelectorAll('[data-view]')];
+const figureKinds={flow:'흐름도',map:'개념도',compare:'비교 도표'};
+const safeLink=(node,url)=>{try{const parsed=new URL(url);if(parsed.protocol==='https:'&&!parsed.username&&!parsed.password){node.href=parsed.href;return;}}catch{} node.removeAttribute('href');};
+const time=(iso)=>new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Seoul'}).format(new Date(iso));
+const posted=(iso)=>new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Seoul'}).format(new Date(iso));
+const pane=id('edition-body'), example=id('archive-example');
+id('home').href=`${root}index.html`;
+if(nav){const [href,label]=nav;id('variant-link').href=href;write('variant-link',label);id('variant').hidden=false;}
+if (edition){
+  document.title=edition.sample?'프리뷰 · AI 읽는 아침':`${edition.date} · AI 읽는 아침`;
+  write('mode',edition.sample?'프리뷰 · 정식 발행호 아님':'데일리 에디션');
+  if(edition.sample)write('card-heading','프리뷰에 담긴 세 가지 뉴스');
+  write('issue',edition.date); id('issue').dateTime=edition.date;
+  write('cutoff',`${edition.sample?'샘플 수집: ':''}${time(edition.cutoff)} KST 기준 · 직전 24시간`);
+  let storyIndex=0,view='key';
+  const cardButtons=edition.stories.map((s,i)=>{
+    const b=el('button',undefined,`card ${s.color}`);b.type='button';b.setAttribute('aria-controls','study');
+    const head=el('span',undefined,'card-head');head.append(el('span',s.kind,'chip'),el('span',`0${i+1}`,'index'));
+    b.append(head,el('strong',s.title),el('small',`GeekNews · ${time(s.published)} KST`));
+    b.addEventListener('click',()=>{storyIndex=i;renderStory();});return b;
+  });
+  id('cards').append(...cardButtons);
+  function renderFigure(visual,color){
+    id('study').classList.toggle('with-figure',Boolean(visual));
+    const figure=id('visual'), mount=id('diagram');
+    figure.hidden=!visual; mount.replaceChildren();
+    if(!visual)return;
+    const {kind,nodes}=visual;
+    figure.className=`visual ${color} ${kind}`;
+    write('figure-kind',figureKinds[kind]);write('figure-title',visual.title);
+    id('map-center').hidden=kind!=='map';write('map-center',visual.center??'');
+    id('figure-note').hidden=!visual.note;write('figure-note',visual.note??'');
+    const list=el(kind==='flow'?'ol':'ul',undefined,'diagram');list.setAttribute('role','list');
+    if(kind==='map' && nodes.length>2) list.classList.add('diagram-many');
+    nodes.forEach(([title,description],i)=>{
+      const item=el('li',undefined,'diagram-node');
+      const copy=el('div');copy.append(el('strong',title),el('p',description));
+      if(kind==='flow'){
+        const number=el('span',String(i+1),'node-num');number.setAttribute('aria-hidden','true');item.append(number);
+        if(i<nodes.length-1){const arrow=el('span','↓','diagram-arrow');arrow.setAttribute('aria-hidden','true');item.append(arrow);}
+      }
+      item.append(copy);list.append(item);
+    });
+    mount.append(list);
+  }
+  function renderView(){
+    const story=edition.stories[storyIndex], content=story.summaries[view];
+    for(const b of viewButtons)b.setAttribute('aria-pressed',b.dataset.view===view);
+    id('original-panel').hidden=Boolean(content);id('summary-panel').hidden=!content;id('summary-sources').hidden=!content;
+    if(content){
+      write('lead',content.lead);
+      id('points').replaceChildren(...content.points.map(([title,body])=>{const box=el('div',undefined,'point');box.append(el('h3',title),el('p',body));return box;}));
+    }
+    renderFigure(content?.visual,story.color);
+  }
+  function renderStory(){
+    const s=edition.stories[storyIndex];
+    cardButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===storyIndex));
+    write('section-number',`NEWS / 0${storyIndex+1}`);write('section-kind',s.kind);
+    id('reader').className=`reader ${s.color}`;
+    write('story-title',s.title);write('headline',`GeekNews 제목: ${s.headline}`);
+    write('source-title',s.headline);write('source-meta',`GeekNews · ${posted(s.published)} KST`);
+    safeLink(id('topic'),s.topic);safeLink(id('original'),s.source.url);safeLink(id('source-cta'),s.topic);
+    renderView();
+  }
+  for(const b of viewButtons)b.addEventListener('click',()=>{view=b.dataset.view;renderView();});
+  renderStory();
+} else {
+  pane.hidden=true;
+  write('issue','정식 발행 대기');write('cutoff','매일 오전 5시(KST) 기준으로 검증된 AI 뉴스 3건이 모이면 이곳에 발행됩니다.');
+}
+for(const date of archive){
+  const li=el('li'),a=el('a',date);a.href=`${root}editions/${date}/index.html`;
+  if(dated&&edition?.date===date)a.setAttribute('aria-current','page');
+  li.append(a);id('archive-list').append(li);
+}
+if(edition?.sample){
+  const li=el('li'),b=el('button','이전 발행호 화면 예시');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','archive-example');
+  function toggle(show){pane.hidden=show;example.hidden=!show;b.setAttribute('aria-expanded',show);(show?id('close-example'):b).focus();}
+  b.addEventListener('click',()=>toggle(example.hidden));id('close-example').addEventListener('click',()=>toggle(false));
+  li.append(b);id('archive-list').append(li);id('archive-note').hidden=false;
+}
+</script>
+</body>
+</html>
