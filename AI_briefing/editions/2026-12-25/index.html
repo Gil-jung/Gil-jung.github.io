@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<title>AI 읽는 아침 — GeekNews AI 브리핑</title>
+<style>
+:root{--ink:#182337;--muted:#526076;--paper:#faf8f3;--white:#fffefa;--line:#d9dce1;--navy:#17243c;--mint:#d3efe3;--peach:#ffdfcb;--lilac:#e9e1fb;--accent:#194a95;--radius:19px}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Pretendard','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}a{color:var(--accent);text-underline-offset:.22em}button,select{font:inherit;color:inherit}button{cursor:pointer}button,a,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #407be2;outline-offset:3px}button[aria-pressed=true]{font-weight:800}.wrap{width:min(1130px,100% - clamp(32px,7vw,105px));margin:auto}.eyebrow{font:700 .74rem/1.35 ui-monospace,monospace;letter-spacing:.135em;text-transform:uppercase}.top{border-bottom:1px solid var(--line)}.top-inner{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.brand b{color:#fffefa;background:var(--ink);border-radius:8px;width:31px;height:31px;display:grid;place-items:center;font:800 1.3rem Georgia,serif}.brand .eyebrow{letter-spacing:.07em}.top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.edition-label{font-size:.77rem;font-weight:800;color:var(--muted)}.archive-link{font-size:.83rem;font-weight:800;color:var(--ink);text-decoration:none;border:1px solid #aeb7c3;border-radius:999px;padding:6px 12px;white-space:nowrap;background:var(--white)}.archive-link:hover{background:var(--mint)}
+.hero{padding:clamp(28px,5vw,62px) 0 clamp(25px,4vw,42px);display:grid;grid-template-columns:1fr minmax(175px,29%);gap:18px;align-items:end;border-bottom:1px solid var(--line)}.hero h1{font-size:clamp(2.7rem,7vw,6.3rem);font-weight:850;letter-spacing:-.094em;line-height:1.12;margin:8px 0 12px}.hero h1 span{font:italic .94em/1 Georgia,serif;letter-spacing:-.08em;padding-right:.14em}.hero p{margin:0;color:var(--muted);font-size:clamp(.92rem,1.8vw,1.1rem)}.hero .eyebrow{color:#346653}.issue{position:relative;overflow:hidden;align-self:stretch;display:flex;flex-direction:column;justify-content:end;min-height:126px;border:1px solid #c8d5cb;background:#e7efe6;padding:16px 19px;border-radius:15px}.issue>*:not(svg){position:relative}.issue svg{position:absolute;right:0;top:-25px;width:155px;height:155px;color:#709d89;opacity:.46;pointer-events:none}.issue time{font:750 clamp(1.3rem,3vw,2rem)/1.2 Georgia,serif;letter-spacing:-.035em;margin:5px 0}.issue small{color:#344b46;font-size:.76rem}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin:24px 0 10px}.section-head h2,.archive h2{font-size:1.18rem;letter-spacing:-.03em;margin:0}.section-head p{margin:0;color:var(--muted);font-size:.79rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);background:var(--white);border-radius:15px;text-align:left;padding:14px 15px 12px;min-height:119px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px}.card:hover{border-color:#7e90a7}.card[aria-pressed=true]{border-color:#324f6d;box-shadow:0 0 0 1px #324f6d;background:#fff}.card-head{display:flex;align-items:center;gap:7px}.chip{background:var(--tone,var(--mint));color:var(--ink);padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:800;white-space:nowrap}.card .index{margin-left:auto;font:700 .77rem ui-monospace,monospace;color:var(--muted)}.card strong{display:block;font-size:clamp(.94rem,1.75vw,1.15rem);line-height:1.45;letter-spacing:-.025em}.card small{font-size:.73rem;color:var(--muted);font-weight:650}.mint{--tone:var(--mint)}.peach{--tone:var(--peach)}.lilac{--tone:var(--lilac)}
+.study{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:21px 0 30px;align-items:start}
+.study.with-figure{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+.reader{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,28px)}
+.reader h2{font-size:clamp(1.44rem,3.2vw,2.15rem);letter-spacing:-.055em;line-height:1.37;margin:8px 0 16px}
+.kicker{display:flex;gap:7px;align-items:center}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#edf0f3;border:1px solid #e0e4ea;border-radius:12px}
+.modes button{border:1px solid transparent;background:transparent;border-radius:8px;padding:7px 4px;font-weight:750;font-size:clamp(.82rem,1.6vw,.96rem);line-height:1.3;min-height:47px;word-break:keep-all}
+.modes button:hover{background:#e1e8f2}.modes button[aria-pressed=true]{background:#fff;border-color:#aabdd5;color:#15396e;box-shadow:0 2px 4px #17314910}
+.lead{font-size:clamp(1.05rem,2vw,1.24rem);font-weight:780;letter-spacing:-.02em;margin:17px 0 14px;line-height:1.58}
+.points{display:grid;gap:11px;margin-bottom:16px}.point{border-left:3px solid #a6b9c5;padding:2px 0 2px 11px;font-size:.91rem}.point h3{margin:0 0 2px;font-size:.91rem}.point p{margin:0;color:#455369}
+.sources{border-top:1px solid var(--line);padding-top:10px;font-size:.79rem;color:var(--muted)}.sources p{margin:0 0 5px}.sources a{display:inline-block;margin-right:12px;font-weight:700}
+.source-sheet{background:#f3f4f7;border:1px solid #dbe2eb;border-radius:13px;margin:16px 0;padding:clamp(15px,3vw,24px)}
+.source-sheet h3{font-size:clamp(1.2rem,3vw,1.62rem);line-height:1.3;margin:7px 0;letter-spacing:-.03em}.source-sheet p{margin:3px 0;color:var(--muted);font-size:.9rem}
+.source-cta{display:inline-block;margin-top:13px;padding:7px 12px;background:#243c63;color:#fff;border-radius:8px;text-decoration:none;font-size:.88rem;font-weight:750}.source-cta:hover{background:#17345f}
+.visual{margin:0;background:var(--navy);border-radius:var(--radius);color:#f3f6fc;padding:clamp(16px,3vw,26px)}
+.visual .eyebrow{color:var(--tone)}.visual h3{margin:4px 0 0;font-size:clamp(1.1rem,2.7vw,1.4rem);line-height:1.37;letter-spacing:-.032em}
+.diagram{margin:14px 0 0;padding:0;display:grid;list-style:none;gap:8px}
+.diagram-node{min-width:0;padding:10px 12px;border:1px solid #546988;background:#253752;border-radius:10px;position:relative}
+.diagram-node strong{display:block;margin-bottom:2px;color:var(--tone);font-size:.93rem;line-height:1.4}.diagram-node p{margin:0;color:#ecf1fb;font-size:.85rem;line-height:1.48}
+.visual.flow .diagram{gap:17px}.visual.flow .diagram-node{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;align-items:start}
+.node-num{display:grid;place-items:center;width:25px;height:25px;background:var(--tone);color:#17243c;border-radius:50%;font:800 .73rem ui-monospace,monospace}
+.diagram-arrow{position:absolute;left:20px;bottom:-19px;color:var(--tone);font-size:.9rem;line-height:19px}
+.visual.compare .diagram,.visual.map .diagram{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.visual.compare .diagram-node{border-top:3px solid var(--tone)}
+.map-center{margin:14px auto 0;padding:6px 12px;background:var(--tone);color:var(--navy);border-radius:999px;text-align:center;font-weight:800;max-width:max-content}
+.visual.map .diagram{position:relative;margin-top:0;padding-top:17px}.visual.map .diagram:before{content:'';position:absolute;left:25%;right:25%;top:8px;bottom:0;border-top:1px solid #91a4bd}
+.visual.map .diagram:after{content:'';position:absolute;top:0;left:50%;height:9px;border-left:1px solid #91a4bd}
+.visual.map .diagram-node:before{content:'';position:absolute;top:-10px;left:50%;height:9px;border-left:1px solid #91a4bd}
+.visual.map .diagram-many{grid-template-columns:minmax(0,1fr);padding-left:18px}
+.visual.map .diagram-many:before{inset:7px auto 24px 5px;border-top:0;border-left:1px solid #91a4bd}.visual.map .diagram-many:after{display:none}
+.visual.map .diagram-many .diagram-node:before{top:50%;left:-13px;width:12px;height:0;border:0;border-top:1px solid #91a4bd}
+.figure-note{margin:11px 0 0;font-size:.78rem;color:#c4d1e5}
+.archive{border-top:1px solid var(--line);padding:19px 0 27px}.archive p{font-size:.85rem;color:var(--muted);margin:5px 0 10px}.archive ul{display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0;list-style:none}.archive a,.archive button{display:block;padding:6px 12px;color:var(--ink);text-decoration:none;border-radius:7px;border:1px solid #abb8c8;background:var(--white);font-size:.86rem}.archive a[aria-current=page]{background:#dce9fa;border-color:#95add0;font-weight:800}.archive a:hover,.archive button:hover{background:#d3efe3}.archive-demo{margin-top:12px!important;background:#ede7f8;padding:10px 13px;border-radius:8px;color:#40375a!important}.footer{border-top:1px solid var(--line);padding:13px 0 22px;color:var(--muted);font-size:.76rem}.footer a{color:inherit}.empty{margin:18px 0;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--white)}[hidden]{display:none!important}
+@media(max-width:740px){.study.with-figure{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr 145px}.hero h1{font-size:clamp(2.55rem,8vw,4.9rem)}.issue{padding:11px;min-height:108px}.card{padding:10px;min-height:106px}.edition-label{display:none}}
+@media(max-width:475px){.hero{grid-template-columns:1fr;gap:11px}.issue{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:1px 8px}.issue time{margin:0}.issue svg{display:none}.section-head{margin-top:18px}.section-head p{display:none}.cards{grid-template-columns:1fr;gap:6px}.card{padding:8px 10px;display:grid;grid-template-columns:minmax(75px,auto) 1fr;align-content:center;align-items:center;min-height:42px;gap:8px}.card .index,.card small{display:none}.card strong{font-size:.87rem}.study{margin-top:13px;gap:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner"><a class="brand" id="home" href="./"><b aria-hidden="true">A.</b><span class="eyebrow">GEEKNEWS AI DAILY</span></a><div class="top-right"><span class="edition-label" id="mode"></span><a class="archive-link" href="#archive">지난 발행호 ↓</a></div></div></header>
+<main class="wrap">
+<p id="variant" hidden><a class="archive-link" id="variant-link"></a></p>
+<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow">AI BRIEFING / KST</div><h1 id="hero-title"><span>AI</span> 읽는 아침</h1><p>세 가지 뉴스로, AI의 작동 원리와 변화를 이해하세요.</p></div><div class="issue"><svg aria-hidden="true" viewBox="0 0 144 144" fill="none" stroke="currentColor"><circle cx="72" cy="72" r="64"/><circle cx="72" cy="72" r="54"/><circle cx="72" cy="72" r="42"/><circle cx="72" cy="72" r="29"/><circle cx="72" cy="72" r="16"/><path d="M72 1v142M1 72h142M22 22l100 100M22 122L122 22"/></svg><span class="eyebrow">발행호</span><time id="issue"></time><small id="cutoff"></small></div></section>
+<noscript><p class="empty">원문과 요약을 선택하려면 JavaScript가 필요합니다.</p></noscript>
+<div id="edition-body">
+<section aria-label="뉴스 선택"><div class="section-head"><h2 id="card-heading">이 발행호의 세 가지 뉴스</h2><p>카드를 눌러 읽을 뉴스를 고르세요</p></div><div class="cards" id="cards"></div></section>
+<section class="study" id="study" aria-label="기사 학습 화면">
+  <article class="reader" id="reader">
+    <div class="kicker"><span id="section-number" class="eyebrow"></span><span class="chip" id="section-kind"></span></div>
+    <h2 id="story-title"></h2>
+    <div class="modes" role="group" aria-label="기사 보기 형식">
+      <button type="button" data-view="original" aria-controls="reading">원문 버전</button>
+      <button type="button" data-view="detail" aria-controls="reading">디테일 요약 버전</button>
+      <button type="button" data-view="key" aria-controls="reading">핵심 메시지 요약 버전</button>
+    </div>
+    <div id="reading" aria-live="polite">
+      <div id="summary-panel"><p class="lead" id="lead"></p><div class="points" id="points"></div></div>
+      <div class="source-sheet" id="original-panel" hidden><span class="eyebrow">GeekNews 게시글</span><h3 id="source-title"></h3><p id="source-meta"></p><p>GeekNews에서 게시글과 댓글을 읽을 수 있습니다.</p><a id="source-cta" class="source-cta" target="_blank" rel="noopener noreferrer">GeekNews 게시글 읽기 ↗</a></div>
+    </div>
+    <div class="sources" id="summary-sources"><p id="headline"></p><a id="topic" target="_blank" rel="noopener noreferrer">GeekNews 게시글 ↗</a><a id="original" target="_blank" rel="noopener noreferrer">발행처 원문 ↗</a></div>
+  </article>
+  <figure class="visual" id="visual" aria-labelledby="figure-title" hidden>
+    <figcaption><span class="eyebrow" id="figure-kind"></span><h3 id="figure-title"></h3></figcaption>
+    <p class="map-center" id="map-center" hidden></p><div id="diagram"></div><p class="figure-note" id="figure-note" hidden></p>
+  </figure>
+</section></div>
+<article id="archive-example" class="empty" hidden><h2>이전 발행호 화면 예시</h2><p>현재 리뷰 샘플에는 실제 이전 발행호가 없습니다. 운영을 시작하면 이 자리에 선택한 날짜의 뉴스와 시각 자료가 표시됩니다.</p><button type="button" id="close-example" class="archive-link">샘플 뉴스로 돌아가기</button></article>
+<section class="archive" id="archive" aria-labelledby="archive-title"><h2 id="archive-title">지난 발행호</h2><p>최근 30일(KST) 동안 발행된 호를 날짜별로 열어볼 수 있습니다.</p><ul id="archive-list"></ul><p class="archive-demo" id="archive-note" hidden>현재 실제 뉴스가 담긴 호는 샘플 1개입니다. 보관 화면 예시는 뉴스 발행본이 아닙니다.</p></section>
+</main>
+<footer class="footer"><div class="wrap">GeekNews RSS에서 선별한 한국어 학습 콘텐츠 · <a href="https://news.hada.io/rss/news" target="_blank" rel="noopener noreferrer">RSS 원본 ↗</a> · 시각 자료는 설명용으로 재구성했습니다.</div></footer>
+<script id="edition-data" type="application/json">{"edition": {"date": "2026-12-25", "cutoff": "2026-12-25T06:00:00+09:00", "sample": false, "stories": [{"id": "neutrino-2-compression", "kind": "모델 경량화", "color": "mint", "title": "Neutrino-2, 4.8GB로 줄인 뒤 달라진 점수", "topic": "https://news.hada.io/topic?id=39626", "source": {"name": "Fermion Research · 연구 발표", "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB", "url": "https://fermionresearch.com/research/neutrino-2/"}, "summaries": {"detail": {"lead": "Fermion Research는 매개변수 264억 개짜리 Inkling-2-Mini의 반복 추론 구조를 유지하면서 가중치 파일을 4.8GB로 줄인 Neutrino-2를 공개했습니다. 개발팀이 발표한 ‘98.8%’는 정답률이 아니라 공식 배포판 대비 평균 점수의 비율입니다.", "points": [["같은 계산을 반복할 때 생기는 문제", "이 모델은 토큰 하나를 만들 때도 신경망의 일부를 여러 번 거칩니다. 가중치를 압축하면서 생긴 작은 오차가 다음 계산의 입력으로 돌아가 누적될 수 있습니다."], ["파일을 작게 만든 다음 단계", "개발팀은 압축된 가중치 전체를 메모리에서 16비트로 풀지 않고 연산에 쓸 때 바로 읽는 전용 코드를 만들었습니다. 4.8GB는 가중치 파일 크기입니다. 대화가 길어질 때 필요한 캐시까지 포함한 실행 메모리와는 다릅니다."], ["같은 조건에서 비교한 결과", "개발팀은 공식 배포판과 압축판에 같은 프롬프트 11,689개와 30,000토큰의 추론 예산을 적용했습니다. 9개 평가 평균은 88.01%에서 86.97%로 1.04%p 낮아졌지만, 함수 호출 점수는 오히려 올랐습니다."], ["업무에 따라 달라지는 판단", "과학 문제에서는 평균보다 큰 하락이 나타났습니다. 기술 문서를 읽고 함수를 호출하는 업무라면 문서 해석과 함수 선택을 따로 채점해야 어느 단계에서 오류가 늘었는지 알 수 있습니다. 발표 수치는 개발팀 자체 평가입니다."]], "visual": {"kind": "compare", "title": "공식 배포판에서 압축판으로, 과제별 점수 변화", "nodes": [["함수 호출 · BFCL", "76.13% → 78.06% (+1.93%p)"], ["수학 · MATH-500", "98.40% → 98.40% (동일)"], ["지시 준수 · IFEval 엄격 기준", "92.98% → 89.65% (−3.33%p)"], ["과학 추론 · GPQA-Diamond", "85.61% → 78.79% (−6.82%p)"]], "note": "Fermion Research의 9개 평가 중 4개입니다. 왼쪽은 19.53GB 공식 배포판, 오른쪽은 4.8GB Neutrino-2입니다."}}, "key": {"lead": "Neutrino-2는 개발팀 평가에서 공식 배포판 평균 점수의 98.8%를 유지했습니다. 함수 호출은 1.93%p 올랐고 과학 추론은 6.82%p 떨어졌습니다.", "points": [["경량 모델을 고를 때", "평균 점수와 파일 크기만 보지 말고, 실제로 맡길 업무에서 틀리면 곤란한 질문을 골라 압축 전후의 답을 비교하세요."]]}}, "published": "2026-12-24T18:34:02+09:00", "headline": "Neutrino-2, 4.8GB에 담은 26B급 최첨단 추론 모델"}, {"id": "agent-sandbox-toolchain", "kind": "에이전트 인프라", "color": "peach", "title": "에이전트 샌드박스, 도구가 자주 바뀐다면?", "topic": "https://news.hada.io/topic?id=39643", "source": {"name": "Vaish Puri · E2B", "title": "Firecracker vs. gVisor for AI Agent Sandboxes", "date": "2026-12-17", "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"}, "summaries": {"detail": {"lead": "한 저장소에서는 테스트만 돌리던 코딩 에이전트가 다른 저장소에서는 데이터베이스까지 띄워야 할 수 있습니다. E2B는 에이전트가 실행할 도구를 미리 알 수 있는지에 따라 코드를 격리할 환경을 고르자고 제안합니다.", "points": [["도구가 매번 달라진다면", "Firecracker는 작은 가상 머신마다 별도의 Linux 커널을 부팅합니다. 게스트 커널에 필요한 기능이 들어 있으면 에이전트가 샌드박스 안에서 Docker Compose로 여러 서비스를 함께 띄울 수 있습니다."], ["고정된 도구를 반복해서 쓴다면", "gVisor에서는 사용자 공간에서 동작하는 Sentry가 프로그램의 시스템 호출을 처리합니다. Linux 기능을 모두 구현하지는 않지만, 필요한 도구가 동작하는지 미리 시험할 수 있다면 기존 Kubernetes 환경에 런타임으로 붙일 수 있습니다."], ["125ms가 뜻하는 시간", "Firecracker가 제시한 최대 125ms는 특정 최소 구성에서 가상 머신 시작 요청부터 게스트의 첫 프로세스가 뜨기까지입니다. 에이전트가 보낸 명령의 결과를 받기까지 걸리는 시간은 여기에 포함되지 않습니다."], ["비교에서 빠지기 쉬운 조건", "글을 쓴 E2B는 Firecracker를 채택한 업체입니다. 두 프로젝트의 설계와 문서를 비교한 글로, 모든 환경에서 어느 한쪽이 더 빠르거나 안전하다는 실험 결과는 아닙니다."]], "visual": {"kind": "flow", "title": "에이전트가 실제로 기다리는 구간", "nodes": [["측정 시작", "같은 리전에서 같은 이미지와 메모리로 샌드박스 생성을 요청합니다."], ["내부 준비", "실행 환경이 준비되고 에이전트가 첫 명령을 보냅니다."], ["측정 종료", "첫 명령의 출력이 돌아온 시각을 기록합니다."]], "note": "처음 시작할 때와 저장한 상태에서 복원할 때를 나눠 중앙값과 99번째 백분위수(p99)를 비교합니다."}}, "key": {"lead": "E2B는 매번 다른 패키지를 설치하고 서비스를 띄우는 에이전트에는 Firecracker를, 미리 검증한 도구만 쓰는 경우에는 gVisor를 권합니다.", "points": [["선택 전 확인할 것", "실제 프로젝트의 테스트를 끝까지 돌려 호환성을 확인하세요. 시작 속도는 부팅 수치가 아니라 샌드박스 생성 요청부터 첫 명령 출력까지 재는 편이 좋습니다."]]}}, "published": "2026-12-25T05:35:04+09:00", "headline": "AI 에이전트 샌드박스를 위한 Firecracker와 gVisor 비교"}, {"id": "sillog-work-graph", "kind": "업무 기록과 AI", "color": "lilac", "title": "실록, Mac 작업 기록을 AI 답변의 근거로", "topic": "https://news.hada.io/topic?id=39633", "source": {"name": "SILLOG · 공식 저장소", "title": "SILLOG(실록): 한 일을 업무별로 정리하고 AI가 그 기록으로 일하게 하는 macOS 앱", "url": "https://github.com/sillog-admin/SILLOG"}, "summaries": {"detail": {"lead": "‘이번 주에 어떤 문제를 풀었지?’라는 질문에 답하려면 문제 페이지를 열어 본 기록과 정답 판정을 받은 기록을 구별해야 합니다. Mac 앱 실록(SILLOG)은 대화창 밖의 작업 기록을 업무별로 묶고, AI가 답변에 쓴 근거를 다시 열어 볼 수 있게 합니다.", "points": [["시간순 기록을 업무별로 묶는 법", "실록은 앱과 창 제목, 웹 주소, 화면 글자, AI 코딩 도구에 보낸 요청 등을 기록합니다. 언어 모델이 5분마다 새 기록을 업무별로 묶고, 관련 세션과 자료, 주제를 그래프로 연결합니다."], ["답변에서 기록으로 돌아가기", "실록의 채팅은 보고서나 계획을 작성할 때 참고한 기록을 출처로 붙입니다. 외부 AI 앱이 기록을 검색해 읽도록 연결하는 MCP도 지원합니다. ChatGPT 데스크톱에서는 일반 채팅이 아니라 Work·Codex에서 이용합니다."], ["Mac에 남는 것과 밖으로 나가는 것", "기록 원본은 Mac에 저장됩니다. 다만 클라우드 모델로 정리하거나 질문하면 기록 내용과 대표 화면의 스크린샷이 전송될 수 있습니다. MCP로 다른 앱이 읽은 자료도 그 앱의 AI로 전달됩니다."], ["업무에 쓰기 전 확인할 점", "개발팀은 초기 프로토타입이라고 밝힙니다. 기록에서 제외한 앱도 이름과 사용 시간은 남습니다. 업무 자료를 다루기 전에는 제외 범위와 기능별 전송 설정을 살피고, 활동 로그에서 실제 전송 내용을 확인해야 합니다."]]}, "key": {"lead": "실록은 Mac에서 한 일을 AI가 찾아볼 수 있게 묶습니다. 주간 보고서에 ‘완료’라고 적힌 항목부터 출처를 열어 실제 결과가 남아 있는지 확인해 보세요.", "points": [["기록을 맡기기 전", "원본을 내 기기에 저장해도 클라우드 AI가 처리하는 내용은 외부로 나갈 수 있습니다. 화면 캡처와 연결된 앱의 전송 범위를 따로 확인하세요."]]}}, "published": "2026-12-24T21:47:28+09:00", "headline": "Show GN: SILLOG(실록) - Mac 작업 기록을 업무 그래프로 묶어 AI에 연결하는 앱"}]}, "archive": ["2026-12-25", "2026-12-24", "2026-12-23", "2026-12-22", "2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-12", "2026-12-11", "2026-12-10", "2026-12-09", "2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-03", "2026-12-02"], "root": "../../", "dated": true, "nav": ["../../preview/", "프리뷰 보기"]}</script>
+<script>
+'use strict';
+const model=JSON.parse(document.getElementById('edition-data').textContent);
+const {edition,archive,root,dated,nav}=model;
+const id=(value)=>document.getElementById(value);
+const write=(target,value)=>{id(target).textContent=value;};
+const el=(tag,txt,cls)=>{const node=document.createElement(tag);if(txt!==undefined)node.textContent=txt;if(cls)node.className=cls;return node;};
+const viewButtons=[...document.querySelectorAll('[data-view]')];
+const figureKinds={flow:'흐름도',map:'개념도',compare:'비교 도표'};
+const safeLink=(node,url)=>{try{const parsed=new URL(url);if(parsed.protocol==='https:'&&!parsed.username&&!parsed.password){node.href=parsed.href;return;}}catch{} node.removeAttribute('href');};
+const time=(iso)=>new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Seoul'}).format(new Date(iso));
+const posted=(iso)=>new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Seoul'}).format(new Date(iso));
+const pane=id('edition-body'), example=id('archive-example');
+id('home').href=`${root}index.html`;
+if(nav){const [href,label]=nav;id('variant-link').href=href;write('variant-link',label);id('variant').hidden=false;}
+if (edition){
+  document.title=edition.sample?'프리뷰 · AI 읽는 아침':`${edition.date} · AI 읽는 아침`;
+  write('mode',edition.sample?'프리뷰 · 정식 발행호 아님':'데일리 에디션');
+  if(edition.sample)write('card-heading','프리뷰에 담긴 세 가지 뉴스');
+  write('issue',edition.date); id('issue').dateTime=edition.date;
+  write('cutoff',`${edition.sample?'샘플 수집: ':''}${time(edition.cutoff)} KST 기준 · 직전 24시간`);
+  let storyIndex=0,view='key';
+  const cardButtons=edition.stories.map((s,i)=>{
+    const b=el('button',undefined,`card ${s.color}`);b.type='button';b.setAttribute('aria-controls','study');
+    const head=el('span',undefined,'card-head');head.append(el('span',s.kind,'chip'),el('span',`0${i+1}`,'index'));
+    b.append(head,el('strong',s.title),el('small',`GeekNews · ${time(s.published)} KST`));
+    b.addEventListener('click',()=>{storyIndex=i;renderStory();});return b;
+  });
+  id('cards').append(...cardButtons);
+  function renderFigure(visual,color){
+    id('study').classList.toggle('with-figure',Boolean(visual));
+    const figure=id('visual'), mount=id('diagram');
+    figure.hidden=!visual; mount.replaceChildren();
+    if(!visual)return;
+    const {kind,nodes}=visual;
+    figure.className=`visual ${color} ${kind}`;
+    write('figure-kind',figureKinds[kind]);write('figure-title',visual.title);
+    id('map-center').hidden=kind!=='map';write('map-center',visual.center??'');
+    id('figure-note').hidden=!visual.note;write('figure-note',visual.note??'');
+    const list=el(kind==='flow'?'ol':'ul',undefined,'diagram');list.setAttribute('role','list');
+    if(kind==='map' && nodes.length>2) list.classList.add('diagram-many');
+    nodes.forEach(([title,description],i)=>{
+      const item=el('li',undefined,'diagram-node');
+      const copy=el('div');copy.append(el('strong',title),el('p',description));
+      if(kind==='flow'){
+        const number=el('span',String(i+1),'node-num');number.setAttribute('aria-hidden','true');item.append(number);
+        if(i<nodes.length-1){const arrow=el('span','↓','diagram-arrow');arrow.setAttribute('aria-hidden','true');item.append(arrow);}
+      }
+      item.append(copy);list.append(item);
+    });
+    mount.append(list);
+  }
+  function renderView(){
+    const story=edition.stories[storyIndex], content=story.summaries[view];
+    for(const b of viewButtons)b.setAttribute('aria-pressed',b.dataset.view===view);
+    id('original-panel').hidden=Boolean(content);id('summary-panel').hidden=!content;id('summary-sources').hidden=!content;
+    if(content){
+      write('lead',content.lead);
+      id('points').replaceChildren(...content.points.map(([title,body])=>{const box=el('div',undefined,'point');box.append(el('h3',title),el('p',body));return box;}));
+    }
+    renderFigure(content?.visual,story.color);
+  }
+  function renderStory(){
+    const s=edition.stories[storyIndex];
+    cardButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===storyIndex));
+    write('section-number',`NEWS / 0${storyIndex+1}`);write('section-kind',s.kind);
+    id('reader').className=`reader ${s.color}`;
+    write('story-title',s.title);write('headline',`GeekNews 제목: ${s.headline}`);
+    write('source-title',s.headline);write('source-meta',`GeekNews · ${posted(s.published)} KST`);
+    safeLink(id('topic'),s.topic);safeLink(id('original'),s.source.url);safeLink(id('source-cta'),s.topic);
+    renderView();
+  }
+  for(const b of viewButtons)b.addEventListener('click',()=>{view=b.dataset.view;renderView();});
+  renderStory();
+} else {
+  pane.hidden=true;
+  write('issue','정식 발행 대기');write('cutoff','매일 오전 5시(KST) 기준으로 검증된 AI 뉴스 3건이 모이면 이곳에 발행됩니다.');
+}
+for(const date of archive){
+  const li=el('li'),a=el('a',date);a.href=`${root}editions/${date}/index.html`;
+  if(dated&&edition?.date===date)a.setAttribute('aria-current','page');
+  li.append(a);id('archive-list').append(li);
+}
+if(edition?.sample){
+  const li=el('li'),b=el('button','이전 발행호 화면 예시');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','archive-example');
+  function toggle(show){pane.hidden=show;example.hidden=!show;b.setAttribute('aria-expanded',show);(show?id('close-example'):b).focus();}
+  b.addEventListener('click',()=>toggle(example.hidden));id('close-example').addEventListener('click',()=>toggle(false));
+  li.append(b);id('archive-list').append(li);id('archive-note').hidden=false;
+}
+</script>
+</body>
+</html>
